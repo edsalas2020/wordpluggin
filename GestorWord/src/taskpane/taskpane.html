@@ -1,69 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+
     <title>Gestor Word</title>
+
     <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 
-    <style>
-        body { font-family: Arial; background:#f4f5f8; margin:0; padding:12px; }
-        .header { background:linear-gradient(90deg,#000,#c00000); color:white; padding:15px; border-radius:12px; text-align:center; margin-bottom:15px; }
-        .card { background:white; border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
-        input, textarea { width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; margin-bottom:10px; box-sizing:border-box; }
-        button { width:100%; border:none; border-radius:8px; padding:10px; cursor:pointer; font-weight:600; margin-top:5px; }
-        .btn-red { background:#c00000; color:white; }
-        .btn-dark { background:#111; color:white; }
-        .btn-gray { background:#e9ecef; color:#222; }
-        .estado { padding:10px; border-radius:8px; font-size:13px; margin-top:10px; background:#e9ecef; word-break:break-word; }
-        .item { padding:9px; border-bottom:1px solid #eee; font-size:13px; cursor:pointer; }
-        .item:hover { background:#f4f4f4; }
-        .selected { background:#ffe5e5; border-left:4px solid #c00000; }
-        .small { font-size:12px; color:#666; }
-        .ruta { font-size:12px; color:#555; margin-bottom:8px; word-break:break-word; }
-        .version-item { padding:8px; border-bottom:1px solid #eee; font-size:12px; }
-    </style>
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="taskpane.css?v=20260513" />
 </head>
 
 <body>
 
-<div class="header">
-    <strong>📄 Gestor Documentario Word</strong><br />
-    <small>Explorar, abrir y versionar documentos</small>
-</div>
+    <!-- HEADER -->
+    <div class="header">
+        <strong>📄 Gestor Documentario Word</strong>
+        <small>
+            Explorar, abrir y versionar documentos
+        </small>
+    </div>
 
-<div class="card">
-    <strong>📁 Explorador documental</strong>
+    <!-- EXPLORADOR -->
+    <div class="card">
 
-    <input id="txtBuscar" placeholder="Buscar documento o carpeta..." />
+        <strong>📁 Explorador documental</strong>
 
-    <button id="btnInicio" class="btn-gray">🏠 Inicio</button>
-    <button id="btnAtras" class="btn-gray">⬅ Atrás</button>
-    <button id="btnRecargar" class="btn-dark">🔄 Recargar</button>
+        <input
+            id="txtBuscar"
+            type="text"
+            placeholder="Buscar documento o carpeta..."
+        />
 
-    <div id="rutaActual" class="ruta">Ruta: /</div>
-    <div id="listaExplorador">Cargando documentos...</div>
-</div>
+        <button
+            id="btnInicio"
+            class="btn-gray"
+            type="button">
+            🏠 Inicio
+        </button>
 
-<div class="card">
-    <strong>Documento seleccionado</strong>
-    <div id="documentoSeleccionado" class="small">Ningún documento seleccionado.</div>
+        <button
+            id="btnAtras"
+            class="btn-gray"
+            type="button">
+            ⬅ Atrás
+        </button>
 
-    <button id="btnAbrirWord" class="btn-dark">📖 Cargar en este Word</button>
+        <button
+            id="btnRecargar"
+            class="btn-dark"
+            type="button">
+            🔄 Recargar
+        </button>
 
-    <label class="small">Comentario versión</label>
-    <textarea id="txtComentario" rows="3" placeholder="Comentario de cambios..."></textarea>
+        <div id="rutaActual" class="ruta">
+            Ruta: /
+        </div>
 
-    <button id="btnSobrescribir" class="btn-red">🔄 Sobrescribir documento seleccionado</button>
-    <button id="btnNuevaVersion" class="btn-dark">🕘 Crear nueva versión</button>
-</div>
+        <div id="listaExplorador">
+            Cargando documentos...
+        </div>
 
-<div class="card">
-    <strong>Historial de versiones</strong>
-    <div id="listaVersiones">Seleccione un documento.</div>
-</div>
+    </div>
 
-<div id="estado" class="estado">Esperando acciones...</div>
+    <!-- DOCUMENTO -->
+    <div class="card">
 
-<script src="taskpane.js"></script>
+        <strong>Documento seleccionado</strong>
+
+        <div
+            id="documentoSeleccionado"
+            class="small">
+
+            Ningún documento seleccionado.
+
+        </div>
+
+        <button
+            id="btnAbrirWord"
+            class="btn-dark"
+            type="button">
+
+            📖 Cargar en este Word
+
+        </button>
+
+        <label class="small">
+            Comentario versión
+        </label>
+
+        <textarea
+            id="txtComentario"
+            rows="3"
+            placeholder="Comentario de cambios..."
+        ></textarea>
+
+        <button
+            id="btnSobrescribir"
+            class="btn-red"
+            type="button">
+
+            🔄 Sobrescribir documento seleccionado
+
+        </button>
+
+        <button
+            id="btnNuevaVersion"
+            class="btn-dark"
+            type="button">
+
+            🕘 Crear nueva versión
+
+        </button>
+
+    </div>
+
+    <!-- VERSIONES -->
+    <div class="card">
+
+        <strong>Historial de versiones</strong>
+
+        <div id="listaVersiones">
+
+            Seleccione un documento.
+
+        </div>
+
+    </div>
+
+    <!-- ESTADO -->
+    <div
+        id="estado"
+        class="estado estado-ok">
+
+        Esperando acciones...
+
+    </div>
+
+    <!-- JS -->
+    <script src="taskpane.js"></script>
+
 </body>
 </html>

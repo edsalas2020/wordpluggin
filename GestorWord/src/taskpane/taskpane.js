@@ -516,8 +516,15 @@ function setEstado(msg, error = false) {
     }
 
     el.innerHTML = msg;
-    el.style.background = error ? "#f8d7da" : "#d1edda";
-    el.style.color = error ? "#721c24" : "#155724";
+
+    el.classList.remove("estado-ok");
+    el.classList.remove("estado-error");
+
+    if (error) {
+        el.classList.add("estado-error");
+    } else {
+        el.classList.add("estado-ok");
+    }
 }
 
 function limpiarTexto(valor) {

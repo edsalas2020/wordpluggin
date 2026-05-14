@@ -1,78 +1,297 @@
-/* 
- * Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT license.
- * See LICENSE in the project root for license information.
+/*
+ * Estilos personalizados GestorWord
+ * Sistema de Gestión Documentaria
  */
 
- html,
- body {
-     width: 100%;
-     height: 100%;
-     margin: 0;
-     padding: 0;
- }
- 
- ul {
-     margin: 0;
-     padding: 0;
- }
- 
- .ms-welcome__header {
-    padding: 20px;
-    padding-bottom: 30px;
-    padding-top: 100px;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    align-items: center;
- }
+:root {
+    --azul-900: #083b66;
+    --azul-800: #0d4f86;
+    --azul-700: #1174bd;
+    --azul-500: #19a7e5;
+    --azul-100: #eaf6ff;
+    --azul-050: #f6fbff;
+    --borde: #d8e9f7;
+    --texto: #0f2742;
+    --muted: #68798c;
+    --blanco: #ffffff;
+    --shadow: 0 8px 24px rgba(12, 70, 120, .10);
+}
 
- .ms-welcome__main {
-    display: -webkit-flex;
-    display: flex;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    -webkit-flex-wrap: nowrap;
-    flex-wrap: nowrap;
-    -webkit-align-items: center;
-    align-items: center;
-    -webkit-flex: 1 0 0;
-    flex: 1 0 0;
-    padding: 10px 20px;
- }
- 
- .ms-welcome__main > h2 {
-     width: 100%;
-     text-align: center;
- }
- 
- .ms-welcome__features {
-     list-style-type: none;
-     margin-top: 20px;
- }
- 
- .ms-welcome__features.ms-List .ms-ListItem {
-     padding-bottom: 20px;
-     display: -webkit-flex;
-     display: flex;
- }
- 
- .ms-welcome__features.ms-List .ms-ListItem > .ms-Icon {
-     margin-right: 10px;
- }
- 
- .ms-welcome__action.ms-Button--hero {
-     margin-top: 30px;
- }
- 
-.ms-Button.ms-Button--hero .ms-Button-label {
-  color: #0078d7;
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    background: linear-gradient(180deg, #f6fbff 0%, #eef6fc 100%) !important;
+    color: var(--texto) !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding: 14px !important;
+}
+
+/* HEADER PRINCIPAL */
+.header {
+    background: linear-gradient(135deg, var(--azul-900), var(--azul-700), var(--azul-500)) !important;
+    color: #ffffff !important;
+    padding: 18px 16px !important;
+    border-radius: 18px !important;
+    margin-bottom: 16px !important;
+    box-shadow: var(--shadow) !important;
+    text-align: left !important;
+}
+
+.header strong {
+    display: block;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+.header small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px !important;
+    color: #ffffff !important;
+    opacity: .95;
+}
+
+/* CARDS */
+.card {
+    background: #ffffff !important;
+    border: 1px solid var(--borde) !important;
+    border-radius: 18px !important;
+    padding: 14px !important;
+    margin-bottom: 14px !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.card > strong {
+    display: block;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: var(--azul-900) !important;
+    margin-bottom: 10px !important;
+}
+
+/* INPUTS */
+input,
+textarea {
+    width: 100% !important;
+    padding: 11px 12px !important;
+    border-radius: 13px !important;
+    border: 1px solid var(--borde) !important;
+    margin-bottom: 10px !important;
+    background: #ffffff !important;
+    color: var(--texto) !important;
+    font-size: 14px !important;
+    outline: none !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--azul-500) !important;
+    box-shadow: 0 0 0 3px rgba(24,168,229,.16) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8a9bad !important;
+}
+
+/* BOTONES */
+button,
+.btn-red,
+.btn-dark,
+.btn-gray {
+    width: 100% !important;
+    border: 1px solid var(--borde) !important;
+    border-radius: 13px !important;
+    padding: 11px 12px !important;
+    cursor: pointer !important;
+    font-weight: 800 !important;
+    margin-top: 7px !important;
+    background: transparent !important;
+    color: var(--azul-900) !important;
+    transition: all .18s ease !important;
+    font-size: 14px !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    box-shadow: none !important;
+}
+
+button:hover,
+button:focus,
+.btn-red:hover,
+.btn-dark:hover,
+.btn-gray:hover,
+.btn-red:focus,
+.btn-dark:focus,
+.btn-gray:focus {
+    background: linear-gradient(135deg, var(--azul-700), var(--azul-500)) !important;
+    border-color: var(--azul-500) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(18,104,179,.22) !important;
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none !important;
+}
+
+/* ESTADO */
+.estado {
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    font-size: 13px !important;
+    margin-top: 10px !important;
+    background: var(--azul-100) !important;
+    border: 1px solid var(--borde) !important;
+    color: var(--azul-900) !important;
+    word-break: break-word !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.estado-ok {
+    background: var(--azul-100) !important;
+    color: var(--azul-900) !important;
+    border: 1px solid var(--borde) !important;
+}
+
+.estado-error {
+    background: #fff1f2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fecdd3 !important;
+}
+
+/* LISTADO */
+.item {
+    padding: 11px 10px !important;
+    border-bottom: 1px solid #e8f1f8 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    border-radius: 10px !important;
+    margin-bottom: 4px !important;
+    color: var(--texto) !important;
+    transition: all .16s ease !important;
+}
+
+.item:hover {
+    background: var(--azul-100) !important;
+    color: var(--azul-900) !important;
+    padding-left: 14px !important;
+}
+
+.selected {
+    background: var(--azul-100) !important;
+    border-left: 4px solid var(--azul-500) !important;
+    color: var(--azul-900) !important;
+    font-weight: 800 !important;
+}
+
+/* TEXTOS */
+.small {
+    font-size: 12px !important;
+    color: var(--muted) !important;
+    line-height: 1.35 !important;
+    margin-bottom: 8px !important;
+}
+
+.ruta {
+    font-size: 12px !important;
+    color: var(--azul-800) !important;
+    margin: 10px 0 8px !important;
+    word-break: break-word !important;
+    background: var(--azul-050) !important;
+    border: 1px solid var(--borde) !important;
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+}
+
+.version-item {
+    padding: 10px !important;
+    border-bottom: 1px solid #e8f1f8 !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+    margin-bottom: 4px !important;
+    color: var(--texto) !important;
+}
+
+.version-item:hover {
+    background: var(--azul-050) !important;
+}
+
+#listaExplorador,
+#listaVersiones {
+    margin-top: 8px !important;
+}
+
+#documentoSeleccionado {
+    background: var(--azul-050) !important;
+    border: 1px solid var(--borde) !important;
+    padding: 10px !important;
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+    color: var(--muted) !important;
+}
+
+label.small {
+    display: block !important;
+    margin-top: 10px !important;
+    margin-bottom: 6px !important;
+    font-weight: 700 !important;
+    color: var(--azul-800) !important;
+}
+
+/* SCROLL */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #edf6fd;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b8d9f0;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--azul-500);
+}
+
+/* LIMPIEZA DE ESTILOS DEFAULT MICROSOFT */
+.ms-welcome__header,
+.ms-welcome__main {
+    display: block !important;
+    padding: 0 !important;
+}
+
+.ms-Button,
+.ms-Button--hero,
+.ms-Button-label {
+    background: transparent !important;
+    color: var(--azul-900) !important;
+    border: none !important;
 }
 
 .ms-Button.ms-Button--hero:hover .ms-Button-label,
-.ms-Button.ms-Button--hero:focus .ms-Button-label{
-  color: #005a9e;
-  cursor: pointer;
+.ms-Button.ms-Button--hero:focus .ms-Button-label {
+    color: #ffffff !important;
+    cursor: pointer;
 }
 
 b {
